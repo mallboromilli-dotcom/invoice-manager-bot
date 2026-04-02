@@ -9,7 +9,7 @@ const REGULAR_CODES = [
   'KM7PX2V9RQ', 'RJ4NL8WZ3T', 'XB6TH1CM5F', 'WQ9FD3KN7S', 'YS2GB5PV8D',
   'TZ8HC4JR1L', 'LM3UE7SA6P', 'NV5IF9OT2B', 'QK1YG6BW4H', 'PC4XJ2EU9M'
 ]
-const SPECIAL_CODE = 'GERASISGOAT26'
+const SPECIAL_CODE = 'NIKITASISGOAT26'
 
 const userLangs = new Map()
 const awaitingCode = new Map()
@@ -189,6 +189,7 @@ async function sendSpecialAnimation(ctx) {
     '🎉 *ДА ЛАДНО, ВСЁ ОК!*\n\n' +
     'Никитулька ты прошёл через настоящий цифровой ад и заслуживаешь всё 🏆\n\n' +
     'Приз настолько огромный, что его можно вручить только лично.\n' +
+    'Так же держи свой промокод на Business Plan: `' + 'NIKITULKATOP' + '`.\n' +
     'Telegram не вывезет — это уже доказано наукой 🔬\n\n' +
     '👑 Напиши Основателю прямо сейчас:\nhttps://t.me/geoisr311',
     { parse_mode: 'Markdown' }
@@ -297,11 +298,29 @@ bot.on('text', async (ctx) => {
 
     if (input === SPECIAL_CODE) {
       awaitingCode.delete(userId)
-      // ✅ Запускаем в фоне — не await, чтобы не словить timeout
       sendSpecialAnimation(ctx).catch(console.error)
     } else if (REGULAR_CODES.includes(input)) {
       awaitingCode.delete(userId)
-      ctx.reply(messages[lang].codeCorrect, { parse_mode: 'Markdown' })
+      const claimCode = 'CLAIM-' + Math.random().toString(36).substring(2, 8).toUpperCase()
+      if (lang === 'ru') {
+        ctx.reply(
+          '🎊 *Поздравляем! Код подтверждён!*\n\n' +
+          '🎁 Твой уникальный код для получения приза:\n\n' +
+          '`' + claimCode + '`\n\n' +
+          '📩 Отправь этот код Основателю, и он засчитает тебе подарок:\n' +
+          'https://t.me/geoisr311',
+          { parse_mode: 'Markdown' }
+        )
+      } else {
+        ctx.reply(
+          '🎊 *Congratulations! Code confirmed!*\n\n' +
+          '🎁 Your unique prize claim code:\n\n' +
+          '`' + claimCode + '`\n\n' +
+          '📩 Send this code to the Founder and he will credit your prize:\n' +
+          'https://t.me/geoisr311',
+          { parse_mode: 'Markdown' }
+        )
+      }
     } else {
       ctx.reply(messages[lang].codeWrong, { parse_mode: 'Markdown' })
     }
